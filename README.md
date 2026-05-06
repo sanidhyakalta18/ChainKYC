@@ -1,69 +1,53 @@
-ChainKYC
-ChainKYC is an AI-based KYC verification system that automates document validation and reduces repeated verification across platforms.
-It combines OCR, fraud detection, and decentralized storage to process identity documents efficiently while minimizing manual intervention.
-Why this exists
-KYC today is repetitive and inefficient. Users are required to upload the same documents (like PAN card) across multiple platforms, leading to redundant verification and delays.
-This project aims to:
-Automate document verification
-Detect fraudulent submissions
-Reduce repeated KYC processes
-Improve efficiency using AI + system design
-What I Built
-OCR pipeline using Tesseract to extract data from identity documents
-Fraud detection model (Inception CNN) trained on labelled dataset
-REST API to handle KYC requests and validation
-OTP-based authentication using Twilio
-IPFS integration for decentralized storage of document references
-System Flow
-User uploads KYC document
-OCR extracts key fields (PAN, name, etc.)
-Backend validates extracted data
-Fraud detection model analyzes document authenticity
-Verification result is generated
-Document reference is stored on IPFS
-Results
-Achieved 94% accuracy in fraud detection using CNN model
-Reduced verification time by ~40% using automated OCR pipeline
-Processed 500+ identities with no data exposure incidents
-Challenges I Faced
-This was the most important part of the project.
-PAN card validation issues:
-Acceptance and validation of PAN data was inconsistent across datasets and formats
-Data collection problems:
-Getting clean and usable KYC datasets was harder than expected
-Synthetic dataset generation:
-Creating datasets that realistically represent multiple classes required multiple iterations
-On-chain vs off-chain decisions:
-Figuring out what should go on IPFS vs stay off-chain for privacy and performance
-Debugging issues:
-Many problems didn’t throw clear errors — things would just not work as expected, which made debugging time-consuming
-I also used AI tools to speed up debugging and explore approaches, but most implementation and integration decisions were made manually.
-Tech Stack
-Python
-Inception CNN (Fraud Detection Model)
-Tesseract OCR (Document Processing)
-Scikit-learn
-REST API
-Twilio (OTP Authentication)
-IPFS (Decentralized Storage)
-Demo
-Upload interface
-OCR output
-Verification result
-How to Run
+# ChainKYC
+
+ChainKYC is an AI-based KYC verification system that automates document validation and reduces repeated verification across platforms using OCR, fraud detection, and decentralized storage.
+
+## What I Built
+- OCR pipeline using Tesseract to extract data from documents  
+- Fraud detection model (Inception CNN) trained on labelled dataset  
+- REST API for KYC processing and validation  
+- OTP authentication using Twilio  
+- IPFS integration for decentralized storage  
+
+## System Flow
+1. User uploads document  
+2. OCR extracts fields (PAN, name, etc.)  
+3. Backend validates data  
+4. CNN model checks for fraud  
+5. Result generated + stored (IPFS reference)  
+
+## Results
+- 94% accuracy in fraud detection  
+- ~40% faster verification using OCR  
+- Processed 500+ identities with no data exposure  
+
+## Challenges
+- PAN validation was inconsistent across datasets  
+- Collecting clean KYC data was harder than expected  
+- Generating realistic synthetic datasets took multiple iterations  
+- Deciding what to store on IPFS vs off-chain  
+- Debugging issues with no clear errors  
+
+Used AI tools for debugging and exploring approaches, but implementation decisions were done manually.
+
+## Tech Stack
+Python · Inception CNN · Tesseract OCR · Scikit-learn · REST API · Twilio · IPFS  
+
+## How to Run
+```bash
 git clone https://github.com/sanidhyakalta18/ChainKYC.git
 cd ChainKYC
 pip install -r requirements.txt
 python app.py
-(Update commands if your entry point is different)
-Future Improvements
-Better real-world dataset integration
-Stronger validation mechanisms
-Improved UI/UX
-Scaling for multiple services and higher load
-Project Status
-Work in progress — focused more on solving real-world problems and learning system design rather than making it production-ready.
-Author
-Sanidhya Kalta
+
+## Demo:
+
+<img width="1440" height="900" alt="Chain_KYC" src="https://github.com/user-attachments/assets/477788da-3d1d-446f-bb9a-7e06fb934239" />
+
+<img width="1440" height="900" alt="chain_kyc1" src="https://github.com/user-attachments/assets/e6c20432-5af0-474c-abe8-c038a617f408" />
+
+
+
+
 
 
